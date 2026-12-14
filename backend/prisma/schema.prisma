@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  emailChange EmailChange?
+  id          String        @id @default(uuid())
+  email       String        @unique
+  name        String
+  password    String
+  manager     Boolean       @default(false)
+  sessions    Session[]
+  orders      Certificate[] @relation("buyer")
+  owned       Certificate[] @relation("owner")
+  messages    Message[]
+  tickets     Ticket[]
+  change      Pending?
+}
+
+model EmailChange {
+  userId  String   @id
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  email   String
+  token   String   @unique
+  expires DateTime
+}
+
+model Session {
+  token   String   @id
+  userId  String
+  expires DateTime
+  user    User     @relation(fields: [userId], references: [id])
+}
+
+model Certificate {
+  code        String    @id
+  buyerId     String
+  ownerId     String?
+  buyer       User      @relation("buyer", fields: [buyerId], references: [id])
+  owner       User?     @relation("owner", fields: [ownerId], references: [id])
+  name        String?
+  plateMade   Boolean   @default(false)
+  orderStatus String
+  payment     String
+  photo       String
+  cabinet     String
+  telegram    String
+  retryAt     DateTime?
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  author    String
+  text      String
+  source    String?
+  createdAt DateTime @default(now())
+
+  @@index([userId, id])
+}
+
+model Ticket {
+  id                Int       @id @default(autoincrement())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id])
+  managerId         String?
+  reason            String
+  facts             String
+  question          String
+  urgent            Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  expiresAt         DateTime
+  waitingForManager Boolean   @default(true)
+  closedAt          DateTime?
+  closedReason      String?
+
+  @@index([closedAt, expiresAt])
+}
+
+model Pending {
+  id             String  @id @default(uuid())
+  userId         String  @unique
+  user           User    @relation(fields: [userId], references: [id])
+  code           String?
+  before         String
+  after          String
+  ownerAtPreview String?
+}
+
+model PdfJob {
+  id        String   @id
+  code      String
+  createdAt DateTime @default(now())
+}
+
+model Audit {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  event     String
+  createdAt DateTime @default(now())
+}

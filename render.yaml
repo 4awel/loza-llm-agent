@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: loza-llm-agent
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: loza-llm-agent-db
+          property: connectionString
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: LLM_MODE
+        value: groq
+      - key: LLM_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: qwen/qwen3.8-27b
+      - key: LLM_API_KEY
+        sync: false
+
+databases:
+  - name: loza-llm-agent-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "15"
+    ipAllowList: []

@@ -1,0 +1,6 @@
+CREATE TABLE "EmailChange" (
+  "userId" TEXT PRIMARY KEY REFERENCES "User"("id") ON DELETE CASCADE,
+  "email" TEXT NOT NULL,
+  "token" TEXT NOT NULL UNIQUE,
+  "expires" TIMESTAMP(3) NOT NULL
+);

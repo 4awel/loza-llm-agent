@@ -1,0 +1,11 @@
+node_modules/
+.next/
+dist/
+.env
+.env.*
+!.env.example
+/loza-llm-agent.zip
+/loza365.zip
+*.tsbuildinfo
+coverage/
+.DS_Store
