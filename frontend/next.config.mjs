@@ -4,4 +4,6 @@ const config = {
     return [{ source: '/api/:path*', destination: backend + '/:path*' }];
   },
 };
-export default config;
+export default process.env.LOZA_STATIC_EXPORT === '1'
+  ? { output: 'export', trailingSlash: true }
+  : config;

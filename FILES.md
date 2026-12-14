@@ -341,3 +341,7 @@
 Добавлены `render.yaml`, `netlify.toml`, `LICENSE` и `loza-llm-agent.zip`.
 Изменены `frontend/package.json`, `frontend/package-lock.json`, `README.md` и `FILES.md`.
 Удалённых файлов нет.
+
+## Статическая сборка Netlify
+
+Добавлен `frontend/netlify-build.mjs`. Изменены `.gitignore`, `frontend/.dockerignore`, `frontend/next.config.mjs`, `frontend/package.json`, `netlify.toml`, `README.md`, `FILES.md`, `loza-llm-agent.zip`. Удалённых файлов нет.
